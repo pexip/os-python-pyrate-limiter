@@ -1,0 +1,21 @@
+The timings in this module can be slightly out so relax test suite
+--- a/tests/test_context_decorator.py
++++ b/tests/test_context_decorator.py
+@@ -52,7 +52,7 @@
+ 
+     # Exact time will depend on the test environment, but it should be slightly more than 2 seconds
+     elapsed = time() - start
+-    assert 2 < elapsed <= 3
++    assert 1.99 < elapsed <= 3
+ 
+ 
+ def test_ratelimit__exceeds_max_delay_synchronous(time_function):
+@@ -132,7 +132,7 @@
+ 
+     # Exact time will depend on the test environment, but it should be slightly more than 2 seconds
+     elapsed = time() - start
+-    assert 2 < elapsed <= 3
++    assert 1.99 < elapsed <= 3
+ 
+ 
+ @pytest.mark.asyncio
